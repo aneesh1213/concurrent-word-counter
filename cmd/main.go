@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"os"
 	"sort"
@@ -9,12 +10,18 @@ import (
 )
 
 func main() {
+
+	workers := flag.Int("workers", 4, "number of worker goroutines")
+	flag.Parse()
+
+	
 	root := "."
-	if len(os.Args) > 1 {
-		root = os.Args[1]
+	if flag.NArg() > 0 {
+		root = flag.Arg(0)
 	}
 
-	results, err := counter.WalkFolder(root)
+
+	results, err := counter.CountFolder(root, *workers)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error: %v\n", err)
 		os.Exit(1)
