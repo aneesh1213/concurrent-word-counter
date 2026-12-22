@@ -13,7 +13,7 @@ func TestWalkFolderTotalMatchesWC(t *testing.T) {
 	totals := SumResults(results)
 
 	// From: wc -l -w -c internal/counter/testdata/*   → the "total" line
-	const wantLines, wantWords, wantBytes = 0, 0, 0 // ← REPLACE these three
+	const wantLines, wantWords, wantBytes = 318, 4040, 22148// ← REPLACE these three
 
 	if totals.Bytes != wantBytes {
 		t.Errorf("bytes: got %d, want %d", totals.Bytes, wantBytes)
